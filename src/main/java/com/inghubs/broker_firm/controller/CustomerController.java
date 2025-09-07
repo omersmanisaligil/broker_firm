@@ -19,8 +19,11 @@ import java.util.UUID;
 @Validated
 public class CustomerController {
 
-    @Autowired
-    private CustomerService customerService;
+    private final CustomerService customerService;
+
+    public CustomerController(CustomerService customerService){
+        this.customerService = customerService;
+    }
 
     @GetMapping
     public ResponseEntity<List<UserDTO>> getAllCustomers() {

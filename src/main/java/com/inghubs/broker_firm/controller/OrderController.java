@@ -19,8 +19,11 @@ import java.util.UUID;
 @Validated
 public class OrderController {
 
-    @Autowired
-    private OrderService orderService;
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService){
+        this.orderService = orderService;
+    }
 
     @GetMapping
     public ResponseEntity<List<OrderDTO>> getAllOrders() {

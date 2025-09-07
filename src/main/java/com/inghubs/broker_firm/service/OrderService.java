@@ -35,12 +35,11 @@ import java.util.stream.Collectors;
 @Validated
 public class OrderService {
 
-    private OrderRepository orderRepository;
-    private UserRepository userRepository;
-    private EntityManager entityManager;
-    private ModelMapper modelMapper;
+    private final OrderRepository orderRepository;
+    private final UserRepository userRepository;
+    private final EntityManager entityManager;
+    private final ModelMapper modelMapper;
 
-    @Autowired
     public OrderService(
         OrderRepository orderRepository,
         UserRepository userRepository,

@@ -20,13 +20,12 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
 
-    private CustomUserDetailsService customUserDetailsService;
+    private final CustomUserDetailsService customUserDetailsService;
 
-    private BCryptPasswordEncoder bCryptPasswordEncoder;
+    private final BCryptPasswordEncoder bCryptPasswordEncoder;
 
-    private UserSecurity userSecurity;
+    private final UserSecurity userSecurity;
 
-    @Autowired
     public SecurityConfig(
         CustomUserDetailsService customUserDetailsService,
         BCryptPasswordEncoder bCryptPasswordEncoder,

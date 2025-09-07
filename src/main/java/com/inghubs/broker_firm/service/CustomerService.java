@@ -33,11 +33,10 @@ import static com.inghubs.broker_firm.enums.TransactionType.DEPOSIT;
 @Validated
 public class CustomerService {
 
-    private UserRepository userRepository;
-    private ModelMapper modelMapper;
-    private BCryptPasswordEncoder bCryptPasswordEncoder;
+    private final UserRepository userRepository;
+    private final ModelMapper modelMapper;
+    private final BCryptPasswordEncoder bCryptPasswordEncoder;
 
-    @Autowired
     public CustomerService(
         UserRepository userRepository,
         ModelMapper modelMapper,

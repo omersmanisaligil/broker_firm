@@ -3,7 +3,6 @@ package com.inghubs.broker_firm.controller;
 import com.inghubs.broker_firm.dto.AssetDTO;
 import com.inghubs.broker_firm.service.AssetService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -17,8 +16,11 @@ import java.util.UUID;
 @Validated
 public class AssetController {
 
-    @Autowired
-    private AssetService assetService;
+    private final AssetService assetService;
+
+    public AssetController(AssetService assetService){
+        this.assetService = assetService;
+    }
 
     @GetMapping
     public ResponseEntity<List<AssetDTO>> getAllAssets() {

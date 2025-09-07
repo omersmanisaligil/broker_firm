@@ -27,12 +27,11 @@ import java.util.stream.Collectors;
 @Validated
 public class AssetService {
 
-    private AssetRepository assetRepository;
-    private UserRepository userRepository;
-    private ModelMapper modelMapper;
-    private EntityManager entityManager;
+    private final AssetRepository assetRepository;
+    private final UserRepository userRepository;
+    private final ModelMapper modelMapper;
+    private final EntityManager entityManager;
 
-    @Autowired
     public AssetService(
         AssetRepository assetRepository,
         UserRepository userRepository,
